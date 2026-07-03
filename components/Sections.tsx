@@ -1,0 +1,236 @@
+import Link from "next/link";
+import Reveal from "./Reveal";
+import Section from "./Section";
+import {
+  about,
+  experience,
+  work,
+  skills,
+  homelab,
+  site,
+} from "@/content/data";
+
+export function About() {
+  return (
+    <Section id="about" label="about">
+      <div className="grid gap-6 sm:grid-cols-[1.4fr_1fr]">
+        <Reveal>
+          <div className="space-y-4 text-lg leading-relaxed text-muted">
+            {about.map((p, i) => (
+              <p key={i} className={i === 0 ? "text-text" : ""}>
+                {p}
+              </p>
+            ))}
+          </div>
+        </Reveal>
+        <Reveal delay={120}>
+          <dl className="rounded-lg border border-line bg-panel p-5 font-mono text-sm">
+            <div className="flex justify-between border-b border-line py-2">
+              <dt className="text-faint">role</dt>
+              <dd className="text-text">{site.role}</dd>
+            </div>
+            <div className="flex justify-between border-b border-line py-2">
+              <dt className="text-faint">based</dt>
+              <dd className="text-text">{site.location}</dd>
+            </div>
+            <div className="flex justify-between border-b border-line py-2">
+              <dt className="text-faint">degree</dt>
+              <dd className="text-text">M.Sc. Computer Science</dd>
+            </div>
+            <div className="flex justify-between py-2">
+              <dt className="text-faint">focus</dt>
+              <dd className="text-signal">vuln management</dd>
+            </div>
+          </dl>
+        </Reveal>
+      </div>
+    </Section>
+  );
+}
+
+export function Experience() {
+  return (
+    <Section id="experience" label="experience" title="Where I've worked">
+      <div className="space-y-4">
+        {experience.map((job, i) => (
+          <Reveal key={job.org} delay={i * 100}>
+            <article className="rounded-lg border border-line bg-panel p-6 transition-colors hover:border-faint">
+              <div className="flex flex-wrap items-baseline justify-between gap-2">
+                <h3 className="text-lg font-semibold text-text">
+                  {job.role}{" "}
+                  <span className="text-muted">· {job.org}</span>
+                </h3>
+                <span className="font-mono text-xs text-faint">{job.period}</span>
+              </div>
+              {job.internal && (
+                <span className="mt-2 inline-block rounded border border-line px-2 py-0.5 font-mono text-[10px] uppercase tracking-wider text-muted">
+                  internal work · described at architecture level
+                </span>
+              )}
+              <ul className="mt-4 space-y-2.5">
+                {job.points.map((pt, j) => (
+                  <li key={j} className="flex gap-3 text-muted">
+                    <span className="mt-2 h-1 w-1 shrink-0 rounded-full bg-signal" aria-hidden />
+                    <span className="leading-relaxed">{pt}</span>
+                  </li>
+                ))}
+              </ul>
+            </article>
+          </Reveal>
+        ))}
+      </div>
+    </Section>
+  );
+}
+
+export function Work() {
+  return (
+    <Section id="work" label="selected work" title="Things I've built & researched">
+      <div className="grid gap-4 sm:grid-cols-2">
+        {work.map((item, i) => (
+          <Reveal key={item.title} delay={(i % 2) * 100}>
+            <article className="group flex h-full flex-col rounded-lg border border-line bg-panel p-6 transition-colors hover:border-faint">
+              <div className="flex items-center justify-between">
+                <span className="font-mono text-xs uppercase tracking-wider text-signal">
+                  {item.kind}
+                </span>
+                <span className="font-mono text-xs text-faint">{item.year}</span>
+              </div>
+              <h3 className="mt-3 text-lg font-semibold leading-snug text-text">
+                {item.title}
+              </h3>
+              <p className="mt-2 flex-1 leading-relaxed text-muted">{item.summary}</p>
+
+              {item.stack && (
+                <ul className="mt-4 flex flex-wrap gap-1.5">
+                  {item.stack.map((s) => (
+                    <li
+                      key={s}
+                      className="rounded border border-line px-2 py-0.5 font-mono text-[11px] text-muted"
+                    >
+                      {s}
+                    </li>
+                  ))}
+                </ul>
+              )}
+
+              <div className="mt-4">
+                {item.internal ? (
+                  <span className="font-mono text-xs text-faint">
+                    internal — not publicly available
+                  </span>
+                ) : item.href ? (
+                  <Link
+                    href={item.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="font-mono text-xs text-signal underline underline-offset-4 decoration-signal/40 hover:decoration-signal"
+                  >
+                    {item.hrefLabel ?? "View"} →
+                  </Link>
+                ) : (
+                  <span className="font-mono text-xs text-faint">
+                    {item.hrefLabel ? `${item.hrefLabel} — link coming` : "link coming"}
+                  </span>
+                )}
+              </div>
+            </article>
+          </Reveal>
+        ))}
+      </div>
+    </Section>
+  );
+}
+
+export function Skills() {
+  return (
+    <Section id="skills" label="toolkit">
+      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        {skills.map((s, i) => (
+          <Reveal key={s.group} delay={(i % 4) * 80}>
+            <div className="rounded-lg border border-line bg-panel p-5">
+              <h3 className="font-mono text-xs uppercase tracking-wider text-signal">
+                {s.group}
+              </h3>
+              <ul className="mt-3 space-y-1.5">
+                {s.items.map((it) => (
+                  <li key={it} className="text-muted">
+                    {it}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </Reveal>
+        ))}
+      </div>
+    </Section>
+  );
+}
+
+export function Homelab() {
+  return (
+    <Section id="homelab" label="homelab" title="What I run at home">
+      <Reveal>
+        <p className="max-w-2xl leading-relaxed text-muted">{homelab.blurb}</p>
+      </Reveal>
+      <div className="mt-6 grid gap-4 sm:grid-cols-3">
+        {homelab.services.map((svc, i) => (
+          <Reveal key={svc.host} delay={i * 80}>
+            <a
+              href={`https://${svc.host}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="block rounded-lg border border-line bg-panel p-5 transition-colors hover:border-signal"
+            >
+              <div className="font-mono text-xs uppercase tracking-wider text-signal">
+                {svc.name}
+              </div>
+              <div className="mt-2 font-mono text-sm text-text">{svc.host}</div>
+              <div className="mt-1 text-sm text-muted">{svc.note}</div>
+            </a>
+          </Reveal>
+        ))}
+      </div>
+      <Reveal>
+        <p className="mt-5 font-mono text-xs text-faint">
+          single docker compose · served via cloudflare tunnel
+        </p>
+      </Reveal>
+    </Section>
+  );
+}
+
+export function Contact() {
+  const links = site.socials.filter((s) => s.href);
+  return (
+    <Section id="contact" label="contact" title="Let's talk">
+      <Reveal>
+        <p className="max-w-2xl leading-relaxed text-muted">
+          Open to product security and security engineering roles, and always up
+          for a good conversation about breaking or defending things.
+        </p>
+      </Reveal>
+      <Reveal delay={100}>
+        <div className="mt-6 flex flex-wrap items-center gap-3">
+          <a
+            href={`mailto:${site.email}`}
+            className="rounded-md bg-signal px-5 py-2.5 font-mono text-sm font-medium text-ink transition-transform hover:-translate-y-0.5"
+          >
+            {site.email}
+          </a>
+          {links.map((s) => (
+            <a
+              key={s.label}
+              href={s.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="rounded-md border border-line px-5 py-2.5 font-mono text-sm text-text transition-colors hover:border-signal hover:text-signal"
+            >
+              {s.label} →
+            </a>
+          ))}
+        </div>
+      </Reveal>
+    </Section>
+  );
+}

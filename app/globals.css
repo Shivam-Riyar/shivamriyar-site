@@ -1,0 +1,102 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    color-scheme: dark;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.001ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.001ms !important;
+    }
+  }
+
+  body {
+    font-feature-settings: "ss01";
+  }
+
+  ::selection {
+    background: #f4a340;
+    color: #0b0f1a;
+  }
+
+  :focus-visible {
+    outline: 2px solid #f4a340;
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+}
+
+@layer components {
+  /* faint grid texture for the ink background — the "console" surface */
+  .grid-bg {
+    background-image:
+      linear-gradient(to right, rgba(35, 44, 61, 0.35) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(35, 44, 61, 0.35) 1px, transparent 1px);
+    background-size: 44px 44px;
+    mask-image: radial-gradient(ellipse 80% 60% at 50% 0%, black 40%, transparent 100%);
+  }
+
+  .eyebrow {
+    @apply font-mono text-xs uppercase tracking-[0.2em] text-signal;
+  }
+
+  .rule {
+    @apply h-px w-full bg-line;
+  }
+
+  /* MDX article styling */
+  .prose-writeup {
+    @apply text-text/90 leading-relaxed;
+  }
+  .prose-writeup h2 {
+    @apply font-mono text-lg font-semibold text-text mt-10 mb-3 flex items-center gap-3;
+  }
+  .prose-writeup h2::before {
+    content: "//";
+    @apply text-signal;
+  }
+  .prose-writeup h3 {
+    @apply font-sans text-base font-semibold text-text mt-6 mb-2;
+  }
+  .prose-writeup p {
+    @apply my-4;
+  }
+  .prose-writeup a {
+    @apply text-signal underline underline-offset-4 decoration-signal/40 hover:decoration-signal;
+  }
+  .prose-writeup ul {
+    @apply my-4 list-disc pl-6 space-y-1 marker:text-faint;
+  }
+  .prose-writeup ol {
+    @apply my-4 list-decimal pl-6 space-y-1 marker:text-faint;
+  }
+  .prose-writeup code {
+    @apply font-mono text-[0.85em] bg-panel-2 border border-line rounded px-1.5 py-0.5 text-signal;
+  }
+  .prose-writeup pre {
+    @apply my-5 overflow-x-auto rounded-lg border border-line bg-panel p-4 text-sm;
+  }
+  .prose-writeup pre code {
+    @apply bg-transparent border-0 p-0 text-text;
+  }
+  .prose-writeup blockquote {
+    @apply my-5 border-l-2 border-signal/60 bg-panel/60 pl-4 py-2 text-muted italic;
+  }
+  .prose-writeup hr {
+    @apply my-8 border-line;
+  }
+}
