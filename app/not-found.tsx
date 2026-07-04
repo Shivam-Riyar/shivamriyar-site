@@ -1,17 +1,24 @@
 import Link from "next/link";
+import TypeLine from "@/components/TypeLine";
 
 export default function NotFound() {
   return (
-    <main className="flex min-h-screen flex-col items-center justify-center px-5 text-center">
-      <p className="font-mono text-sm uppercase tracking-[0.2em] text-signal">
-        404 · not found
-      </p>
-      <h1 className="mt-4 font-mono text-3xl font-medium text-text">
-        No route to that host.
+    <main className="flex min-h-screen flex-col items-center justify-center px-5">
+      <div className="w-full max-w-md rounded-lg border border-line bg-panel p-6 font-mono text-sm">
+        <p className="text-faint">$ cat /requested/page</p>
+        <p className="mt-2 text-crit">
+          cat: /requested/page: No such file or directory
+        </p>
+        <p className="mt-4">
+          <TypeLine text="echo 404 — no route to that host" startDelay={600} />
+        </p>
+      </div>
+      <h1 className="mt-8 text-center font-sans text-3xl font-extrabold text-text">
+        Nothing lives here.
       </h1>
-      <p className="mt-3 max-w-md text-muted">
-        The page you were looking for isn&apos;t in the queue. It may have moved,
-        or never existed.
+      <p className="mt-3 max-w-md text-center text-muted">
+        The page you were looking for isn&apos;t in the queue. It may have
+        moved, or never existed.
       </p>
       <Link
         href="/"
