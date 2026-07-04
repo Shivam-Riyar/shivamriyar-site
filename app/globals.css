@@ -3,8 +3,37 @@
 @tailwind utilities;
 
 @layer base {
-  :root {
+  :root,
+  :root[data-theme="dark"] {
     color-scheme: dark;
+    --ink: 7 13 10;
+    --panel: 13 23 18;
+    --panel-2: 18 32 26;
+    --line: 30 51 39;
+    --text: 228 245 234;
+    --muted: 127 163 140;
+    --faint: 82 122 97;
+    --signal: 74 222 128;
+    --crit: 240 86 92;
+    --high: 244 163 64;
+    --med: 227 199 74;
+    --low: 74 222 128;
+  }
+
+  :root[data-theme="light"] {
+    color-scheme: light;
+    --ink: 244 248 244;
+    --panel: 255 255 255;
+    --panel-2: 237 244 237;
+    --line: 220 232 220;
+    --text: 20 33 26;
+    --muted: 91 110 96;
+    --faint: 124 143 129;
+    --signal: 21 128 61;
+    --crit: 220 38 38;
+    --high: 194 65 12;
+    --med: 202 138 4;
+    --low: 21 128 61;
   }
 
   html {
@@ -29,12 +58,12 @@
   }
 
   ::selection {
-    background: #f4a340;
-    color: #0b0f1a;
+    background: rgb(var(--signal));
+    color: rgb(var(--ink));
   }
 
   :focus-visible {
-    outline: 2px solid #f4a340;
+    outline: 2px solid rgb(var(--signal));
     outline-offset: 3px;
     border-radius: 2px;
   }
@@ -44,10 +73,10 @@
   /* faint grid texture for the ink background — the "console" surface */
   .grid-bg {
     background-image:
-      linear-gradient(to right, rgba(35, 44, 61, 0.35) 1px, transparent 1px),
-      linear-gradient(to bottom, rgba(35, 44, 61, 0.35) 1px, transparent 1px);
+      linear-gradient(to right, rgb(var(--signal) / 0.06) 1px, transparent 1px),
+      linear-gradient(to bottom, rgb(var(--signal) / 0.06) 1px, transparent 1px);
     background-size: 44px 44px;
-    mask-image: radial-gradient(ellipse 80% 60% at 50% 0%, black 40%, transparent 100%);
+    mask-image: radial-gradient(ellipse 85% 65% at 50% 0%, black 35%, transparent 100%);
   }
 
   .eyebrow {
