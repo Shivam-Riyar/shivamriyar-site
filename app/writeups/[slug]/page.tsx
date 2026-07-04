@@ -35,7 +35,7 @@ export default function WriteupPage({
 
   return (
     <>
-      <StatusBar />
+      <StatusBar progress />
       <main className="mx-auto max-w-3xl px-5 py-16 sm:py-20">
         <Link
           href="/writeups"
