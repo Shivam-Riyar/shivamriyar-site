@@ -23,10 +23,13 @@ export default function WriteupsTeaser() {
               href={`/writeups/${w.slug}`}
               className="group flex flex-col gap-1 py-4 transition-colors hover:bg-panel/50 sm:flex-row sm:items-center sm:gap-4"
             >
+              <span className="font-mono text-xs text-signal" aria-hidden>
+                →
+              </span>
               <span className="w-24 shrink-0 font-mono text-xs text-faint">
                 {w.date || "—"}
               </span>
-              <span className="flex-1 font-medium text-text group-hover:text-signal">
+              <span className="flex-1 font-medium text-text transition-colors group-hover:text-signal">
                 {w.title}
               </span>
               {w.platform && (
