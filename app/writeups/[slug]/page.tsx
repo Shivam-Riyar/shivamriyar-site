@@ -10,12 +10,13 @@ export function generateStaticParams() {
   return getWriteupSlugs().map((slug) => ({ slug }));
 }
 
-export function generateMetadata({
+export async function generateMetadata({
   params,
 }: {
-  params: { slug: string };
-}): Metadata {
-  const writeup = getWriteupBySlug(params.slug);
+  params: Promise<{ slug: string }>;
+}): Promise<Metadata> {
+  const { slug } = await params;
+  const writeup = getWriteupBySlug(slug);
   if (!writeup) return { title: "Not found" };
   return {
     title: `${writeup.meta.title} — Shivam Riyar`,
@@ -23,12 +24,13 @@ export function generateMetadata({
   };
 }
 
-export default function WriteupPage({
+export default async function WriteupPage({
   params,
 }: {
-  params: { slug: string };
+  params: Promise<{ slug: string }>;
 }) {
-  const writeup = getWriteupBySlug(params.slug);
+  const { slug } = await params;
+  const writeup = getWriteupBySlug(slug);
   if (!writeup) notFound();
 
   const { meta, content } = writeup;
