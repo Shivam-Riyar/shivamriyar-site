@@ -1,5 +1,5 @@
 import Link from "next/link";
-import Reveal from "./Reveal";
+import MotionReveal from "./MotionReveal";
 import Section from "./Section";
 import { getAllWriteups } from "@/lib/writeups";
 
@@ -8,17 +8,17 @@ export default function WriteupsTeaser() {
 
   return (
     <Section id="writeups" label="writeups" title="Notes from the lab">
-      <Reveal>
+      <MotionReveal>
         <p className="max-w-2xl leading-relaxed text-muted">
           Hands-on security writeups — room walkthroughs, exploit breakdowns, and
           the fixes that should have been there. Every offensive finding mapped
           back to a defense.
         </p>
-      </Reveal>
+      </MotionReveal>
 
       <div className="mt-6 divide-y divide-line border-y border-line">
         {writeups.map((w, i) => (
-          <Reveal key={w.slug} delay={i * 80}>
+          <MotionReveal key={w.slug} delay={i * 80}>
             <Link
               href={`/writeups/${w.slug}`}
               className="group flex flex-col gap-1 py-4 transition-colors hover:bg-panel/50 sm:flex-row sm:items-center sm:gap-4"
@@ -35,18 +35,18 @@ export default function WriteupsTeaser() {
                 </span>
               )}
             </Link>
-          </Reveal>
+          </MotionReveal>
         ))}
       </div>
 
-      <Reveal>
+      <MotionReveal>
         <Link
           href="/writeups"
           className="mt-6 inline-block font-mono text-sm text-signal underline underline-offset-4 decoration-signal/40 hover:decoration-signal"
         >
           All writeups →
         </Link>
-      </Reveal>
+      </MotionReveal>
     </Section>
   );
 }

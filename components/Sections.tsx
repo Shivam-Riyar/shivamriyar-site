@@ -1,5 +1,5 @@
 import Link from "next/link";
-import Reveal from "./Reveal";
+import MotionReveal from "./MotionReveal";
 import Section from "./Section";
 import {
   about,
@@ -14,7 +14,7 @@ export function About() {
   return (
     <Section id="about" label="about">
       <div className="grid gap-6 sm:grid-cols-[1.4fr_1fr]">
-        <Reveal>
+        <MotionReveal>
           <div className="space-y-4 text-lg leading-relaxed text-muted">
             {about.map((p, i) => (
               <p key={i} className={i === 0 ? "text-text" : ""}>
@@ -22,8 +22,8 @@ export function About() {
               </p>
             ))}
           </div>
-        </Reveal>
-        <Reveal delay={120}>
+        </MotionReveal>
+        <MotionReveal delay={120}>
           <dl className="rounded-lg border border-line bg-panel p-5 font-mono text-sm">
             <div className="flex justify-between border-b border-line py-2">
               <dt className="text-faint">role</dt>
@@ -42,7 +42,7 @@ export function About() {
               <dd className="text-signal">vuln management</dd>
             </div>
           </dl>
-        </Reveal>
+        </MotionReveal>
       </div>
     </Section>
   );
@@ -53,7 +53,7 @@ export function Experience() {
     <Section id="experience" label="experience" title="Where I've worked">
       <div className="space-y-4">
         {experience.map((job, i) => (
-          <Reveal key={job.org} delay={i * 100}>
+          <MotionReveal key={job.org} delay={i * 100}>
             <article className="rounded-lg border border-line bg-panel p-6 transition-colors hover:border-faint">
               <div className="flex flex-wrap items-baseline justify-between gap-2">
                 <h3 className="text-lg font-semibold text-text">
@@ -76,7 +76,7 @@ export function Experience() {
                 ))}
               </ul>
             </article>
-          </Reveal>
+          </MotionReveal>
         ))}
       </div>
     </Section>
@@ -88,7 +88,7 @@ export function Work() {
     <Section id="work" label="selected work" title="Things I've built & researched">
       <div className="grid gap-4 sm:grid-cols-2">
         {work.map((item, i) => (
-          <Reveal key={item.title} delay={(i % 2) * 100}>
+          <MotionReveal key={item.title} delay={(i % 2) * 100}>
             <article className="group flex h-full flex-col rounded-lg border border-line bg-panel p-6 transition-colors hover:border-faint">
               <div className="flex items-center justify-between">
                 <span className="font-mono text-xs uppercase tracking-wider text-signal">
@@ -135,7 +135,7 @@ export function Work() {
                 )}
               </div>
             </article>
-          </Reveal>
+          </MotionReveal>
         ))}
       </div>
     </Section>
@@ -147,7 +147,7 @@ export function Skills() {
     <Section id="skills" label="toolkit">
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         {skills.map((s, i) => (
-          <Reveal key={s.group} delay={(i % 4) * 80}>
+          <MotionReveal key={s.group} delay={(i % 4) * 80}>
             <div className="rounded-lg border border-line bg-panel p-5">
               <h3 className="font-mono text-xs uppercase tracking-wider text-signal">
                 {s.group}
@@ -160,7 +160,7 @@ export function Skills() {
                 ))}
               </ul>
             </div>
-          </Reveal>
+          </MotionReveal>
         ))}
       </div>
     </Section>
@@ -170,12 +170,12 @@ export function Skills() {
 export function Homelab() {
   return (
     <Section id="homelab" label="homelab" title="What I run at home">
-      <Reveal>
+      <MotionReveal>
         <p className="max-w-2xl leading-relaxed text-muted">{homelab.blurb}</p>
-      </Reveal>
+      </MotionReveal>
       <div className="mt-6 grid gap-4 sm:grid-cols-3">
         {homelab.services.map((svc, i) => (
-          <Reveal key={svc.host} delay={i * 80}>
+          <MotionReveal key={svc.host} delay={i * 80}>
             <a
               href={`https://${svc.host}`}
               target="_blank"
@@ -188,14 +188,14 @@ export function Homelab() {
               <div className="mt-2 font-mono text-sm text-text">{svc.host}</div>
               <div className="mt-1 text-sm text-muted">{svc.note}</div>
             </a>
-          </Reveal>
+          </MotionReveal>
         ))}
       </div>
-      <Reveal>
+      <MotionReveal>
         <p className="mt-5 font-mono text-xs text-faint">
           single docker compose · served via cloudflare tunnel
         </p>
-      </Reveal>
+      </MotionReveal>
     </Section>
   );
 }
@@ -204,13 +204,13 @@ export function Contact() {
   const links = site.socials.filter((s) => s.href);
   return (
     <Section id="contact" label="contact" title="Let's talk">
-      <Reveal>
+      <MotionReveal>
         <p className="max-w-2xl leading-relaxed text-muted">
           Open to product security and security engineering roles, and always up
           for a good conversation about breaking or defending things.
         </p>
-      </Reveal>
-      <Reveal delay={100}>
+      </MotionReveal>
+      <MotionReveal delay={100}>
         <div className="mt-6 flex flex-wrap items-center gap-3">
           <a
             href={`mailto:${site.email}`}
@@ -230,7 +230,7 @@ export function Contact() {
             </a>
           ))}
         </div>
-      </Reveal>
+      </MotionReveal>
     </Section>
   );
 }

@@ -1,4 +1,4 @@
-import Reveal from "./Reveal";
+import MotionReveal from "./MotionReveal";
 
 export default function Section({
   id,
@@ -13,7 +13,7 @@ export default function Section({
 }) {
   return (
     <section id={id} className="mx-auto max-w-content scroll-mt-16 px-5 py-16 sm:py-20">
-      <Reveal>
+      <MotionReveal>
         <div className="flex items-center gap-4">
           <span className="eyebrow whitespace-nowrap">// {label}</span>
           <span className="rule" />
@@ -23,7 +23,7 @@ export default function Section({
             {title}
           </h2>
         )}
-      </Reveal>
+      </MotionReveal>
       <div className="mt-8">{children}</div>
     </section>
   );
