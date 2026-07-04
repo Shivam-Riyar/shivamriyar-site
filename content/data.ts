@@ -133,6 +133,12 @@ export const skills = [
   },
 ];
 
+export type Stat = { label: string; value: number; suffix?: string };
+
+// Real numbers only — leave empty until you have figures you can stand behind.
+// Example: { label: "findings reported", value: 120, suffix: "+" }
+export const stats: Stat[] = [];
+
 // Self-hosted homelab — Docker Compose on a personal machine, served via Cloudflare Tunnel.
 export const homelab = {
   blurb:

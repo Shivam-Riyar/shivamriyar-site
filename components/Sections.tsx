@@ -1,11 +1,13 @@
 import Link from "next/link";
 import MotionReveal from "./MotionReveal";
 import Section from "./Section";
+import StatTile from "./StatTile";
 import {
   about,
   experience,
   work,
   skills,
+  stats,
   homelab,
   site,
 } from "@/content/data";
@@ -142,26 +144,44 @@ export function Work() {
   );
 }
 
-export function Skills() {
+export function Toolkit() {
+  // literal class strings so Tailwind sees them; index = stats.length (0–3)
+  const toolkitSpan =
+    ["sm:col-span-4", "sm:col-span-3", "sm:col-span-2", "sm:col-span-1"][
+      stats.length
+    ] ?? "sm:col-span-4";
+
   return (
-    <Section id="skills" num="04" label="toolkit">
-      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-        {skills.map((s, i) => (
-          <MotionReveal key={s.group} delay={(i % 4) * 80}>
-            <div className="rounded-lg border border-line bg-panel p-5">
-              <h3 className="font-mono text-xs uppercase tracking-wider text-signal">
-                {s.group}
-              </h3>
-              <ul className="mt-3 space-y-1.5">
-                {s.items.map((it) => (
-                  <li key={it} className="text-muted">
-                    {it}
-                  </li>
-                ))}
-              </ul>
-            </div>
+    <Section id="toolkit" num="04" label="numbers + toolkit">
+      <div className="grid gap-4 sm:grid-cols-4">
+        {stats.slice(0, 3).map((s, i) => (
+          <MotionReveal key={s.label} delay={i * 80}>
+            <StatTile {...s} />
           </MotionReveal>
         ))}
+        <MotionReveal delay={stats.length * 80} className={toolkitSpan}>
+          <div className="h-full rounded-lg border border-line bg-panel p-5">
+            <div className="grid gap-4 sm:grid-cols-2">
+              {skills.map((s) => (
+                <div key={s.group}>
+                  <h3 className="font-mono text-xs uppercase tracking-wider text-signal">
+                    {s.group}
+                  </h3>
+                  <ul className="mt-2 flex flex-wrap gap-1.5">
+                    {s.items.map((it) => (
+                      <li
+                        key={it}
+                        className="rounded border border-line px-2 py-0.5 font-mono text-[11px] text-muted"
+                      >
+                        {it}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              ))}
+            </div>
+          </div>
+        </MotionReveal>
       </div>
     </Section>
   );

@@ -1,6 +1,6 @@
 import StatusBar from "@/components/StatusBar";
 import Hero from "@/components/Hero";
-import { About, Experience, Work, Skills, Homelab, Contact } from "@/components/Sections";
+import { About, Experience, Work, Toolkit, Homelab, Contact } from "@/components/Sections";
 import WriteupsTeaser from "@/components/WriteupsTeaser";
 import Footer from "@/components/Footer";
 
@@ -13,7 +13,7 @@ export default function Home() {
         <About />
         <Work />
         <Experience />
-        <Skills />
+        <Toolkit />
         <Homelab />
         <WriteupsTeaser />
         <Contact />
