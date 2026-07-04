@@ -12,7 +12,7 @@ import {
 
 export function About() {
   return (
-    <Section id="about" label="about">
+    <Section id="about" num="01" label="about">
       <div className="grid gap-6 sm:grid-cols-[1.4fr_1fr]">
         <MotionReveal>
           <div className="space-y-4 text-lg leading-relaxed text-muted">
@@ -50,7 +50,7 @@ export function About() {
 
 export function Experience() {
   return (
-    <Section id="experience" label="experience" title="Where I've worked">
+    <Section id="experience" num="03" label="experience" title="Where I've worked">
       <div className="space-y-4">
         {experience.map((job, i) => (
           <MotionReveal key={job.org} delay={i * 100}>
@@ -85,7 +85,7 @@ export function Experience() {
 
 export function Work() {
   return (
-    <Section id="work" label="selected work" title="Things I've built & researched">
+    <Section id="work" num="02" label="selected work" title="Things I've built & researched">
       <div className="grid gap-4 sm:grid-cols-2">
         {work.map((item, i) => (
           <MotionReveal key={item.title} delay={(i % 2) * 100}>
@@ -144,7 +144,7 @@ export function Work() {
 
 export function Skills() {
   return (
-    <Section id="skills" label="toolkit">
+    <Section id="skills" num="04" label="toolkit">
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         {skills.map((s, i) => (
           <MotionReveal key={s.group} delay={(i % 4) * 80}>
@@ -169,7 +169,7 @@ export function Skills() {
 
 export function Homelab() {
   return (
-    <Section id="homelab" label="homelab" title="What I run at home">
+    <Section id="homelab" num="05" label="homelab" title="What I run at home">
       <MotionReveal>
         <p className="max-w-2xl leading-relaxed text-muted">{homelab.blurb}</p>
       </MotionReveal>
@@ -203,7 +203,7 @@ export function Homelab() {
 export function Contact() {
   const links = site.socials.filter((s) => s.href);
   return (
-    <Section id="contact" label="contact" title="Let's talk">
+    <Section id="contact" num="07" label="contact" title="Let's talk">
       <MotionReveal>
         <p className="max-w-2xl leading-relaxed text-muted">
           Open to product security and security engineering roles, and always up

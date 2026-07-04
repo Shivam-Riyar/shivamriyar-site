@@ -7,7 +7,7 @@ export default function WriteupsTeaser() {
   const writeups = getAllWriteups().slice(0, 3);
 
   return (
-    <Section id="writeups" label="writeups" title="Notes from the lab">
+    <Section id="writeups" num="06" label="writeups" title="Notes from the lab">
       <MotionReveal>
         <p className="max-w-2xl leading-relaxed text-muted">
           Hands-on security writeups — room walkthroughs, exploit breakdowns, and
