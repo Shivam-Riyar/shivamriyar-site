@@ -2,15 +2,28 @@
 
 import { useCallback, useEffect, useState } from "react";
 
+function syncThemeColor(theme: "dark" | "light") {
+  const color = theme === "light" ? "#F4F8F4" : "#070D0A";
+  document.querySelectorAll('meta[name="theme-color"]').forEach((m) => {
+    m.setAttribute("content", color);
+    m.removeAttribute("media");
+  });
+}
+
 export default function ThemeToggle() {
   const [theme, setTheme] = useState<"dark" | "light" | null>(null);
 
   useEffect(() => {
-    setTheme(
+    const current =
       document.documentElement.getAttribute("data-theme") === "light"
         ? "light"
-        : "dark"
-    );
+        : "dark";
+    setTheme(current);
+    try {
+      if (localStorage.getItem("theme")) syncThemeColor(current);
+    } catch {
+      /* private mode — meta stays on OS preference */
+    }
   }, []);
 
   const toggle = useCallback(() => {
@@ -24,6 +37,7 @@ export default function ThemeToggle() {
     } catch {
       /* private mode — theme just won't persist */
     }
+    syncThemeColor(next);
     setTheme(next);
   }, []);
 
