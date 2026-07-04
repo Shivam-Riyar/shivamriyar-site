@@ -8,3 +8,6 @@
 .vercel
 next-env.d.ts
 *.tsbuildinfo
+
+# brainstorming companion artifacts
+.superpowers/
