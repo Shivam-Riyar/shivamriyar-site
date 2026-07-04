@@ -1,16 +1,16 @@
 import { site } from "@/content/data";
+import ThemeToggle from "./ThemeToggle";
 
-export default function StatusBar() {
+export default function StatusBar({ progress = false }: { progress?: boolean }) {
   return (
     <div className="sticky top-0 z-50 border-b border-line bg-ink/85 backdrop-blur">
       <div className="mx-auto flex max-w-content items-center gap-3 px-5 py-2 font-mono text-[11px] sm:text-xs">
         <span className="flex items-center gap-2 text-muted">
-          <span
-            className={`inline-block h-2 w-2 rounded-full ${
-              site.available ? "bg-signal" : "bg-faint"
-            }`}
-            aria-hidden
-          />
+          {site.available ? (
+            <span className="radar-dot" aria-hidden />
+          ) : (
+            <span className="inline-block h-2 w-2 rounded-full bg-faint" aria-hidden />
+          )}
           <span className="text-text">{site.domain}</span>
         </span>
         <span className="hidden text-faint sm:inline">·</span>
@@ -25,8 +25,11 @@ export default function StatusBar() {
           {site.available && (
             <span className="text-signal">open to opportunities</span>
           )}
+          <ThemeToggle />
         </span>
       </div>
+      {/* reading progress slot — filled by the article-page task */}
+      {progress && null}
     </div>
   );
 }
