@@ -54,7 +54,7 @@ export function Experience() {
       <div className="space-y-4">
         {experience.map((job, i) => (
           <MotionReveal key={job.org} delay={i * 100}>
-            <article className="rounded-lg border border-line bg-panel p-6 transition-colors hover:border-faint">
+            <article className="rounded-lg border border-line border-l-2 border-l-line bg-panel p-6 transition-all duration-300 hover:-translate-y-1 hover:border-faint">
               <div className="flex flex-wrap items-baseline justify-between gap-2">
                 <h3 className="text-lg font-semibold text-text">
                   {job.role}{" "}
@@ -86,38 +86,37 @@ export function Experience() {
 export function Work() {
   return (
     <Section id="work" num="02" label="selected work" title="Things I've built & researched">
-      <div className="grid gap-4 sm:grid-cols-2">
+      <div className="space-y-4">
         {work.map((item, i) => (
-          <MotionReveal key={item.title} delay={(i % 2) * 100}>
-            <article className="group flex h-full flex-col rounded-lg border border-line bg-panel p-6 transition-colors hover:border-faint">
-              <div className="flex items-center justify-between">
+          <MotionReveal key={item.title} delay={i * 80}>
+            <article className="group rounded-lg border border-line border-l-2 border-l-signal bg-panel p-6 transition-all duration-300 hover:-translate-y-1 hover:border-signal hover:shadow-glow">
+              <div className="flex flex-wrap items-center justify-between gap-2">
                 <span className="font-mono text-xs uppercase tracking-wider text-signal">
                   {item.kind}
                 </span>
                 <span className="font-mono text-xs text-faint">{item.year}</span>
               </div>
-              <h3 className="mt-3 text-lg font-semibold leading-snug text-text">
+              <h3 className="mt-3 text-xl font-bold leading-snug text-text sm:text-2xl">
                 {item.title}
               </h3>
-              <p className="mt-2 flex-1 leading-relaxed text-muted">{item.summary}</p>
+              <p className="mt-2 max-w-3xl leading-relaxed text-muted">{item.summary}</p>
 
-              {item.stack && (
-                <ul className="mt-4 flex flex-wrap gap-1.5">
-                  {item.stack.map((s) => (
-                    <li
-                      key={s}
-                      className="rounded border border-line px-2 py-0.5 font-mono text-[11px] text-muted"
-                    >
-                      {s}
-                    </li>
-                  ))}
-                </ul>
-              )}
-
-              <div className="mt-4">
+              <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2">
+                {item.stack && (
+                  <ul className="flex flex-wrap gap-1.5">
+                    {item.stack.map((s) => (
+                      <li
+                        key={s}
+                        className="rounded border border-line px-2 py-0.5 font-mono text-[11px] text-muted"
+                      >
+                        {s}
+                      </li>
+                    ))}
+                  </ul>
+                )}
                 {item.internal ? (
                   <span className="font-mono text-xs text-faint">
-                    internal — not publicly available
+                    internal — architecture level only
                   </span>
                 ) : item.href ? (
                   <Link
@@ -126,7 +125,8 @@ export function Work() {
                     rel="noopener noreferrer"
                     className="font-mono text-xs text-signal underline underline-offset-4 decoration-signal/40 hover:decoration-signal"
                   >
-                    {item.hrefLabel ?? "View"} →
+                    {item.hrefLabel ?? "View"}{" "}
+                    <span className="inline-block transition-transform group-hover:translate-x-1">→</span>
                   </Link>
                 ) : (
                   <span className="font-mono text-xs text-faint">
