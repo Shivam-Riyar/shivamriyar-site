@@ -171,6 +171,12 @@
   .prose-writeup hr {
     @apply my-8 border-line;
   }
+
+  /* decorative pulse for homelab tiles — styling, not real health data */
+  .pulse-dot {
+    @apply inline-block h-1.5 w-1.5 rounded-full bg-signal;
+    animation: soft-pulse 2.4s ease-in-out infinite;
+  }
 }
 
 @keyframes radar {
@@ -190,5 +196,15 @@
   }
   100% {
     top: 105%;
+  }
+}
+
+@keyframes soft-pulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.35;
   }
 }

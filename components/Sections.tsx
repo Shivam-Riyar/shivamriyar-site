@@ -200,9 +200,10 @@ export function Homelab() {
               href={`https://${svc.host}`}
               target="_blank"
               rel="noopener noreferrer"
-              className="block rounded-lg border border-line bg-panel p-5 transition-colors hover:border-signal"
+              className="block rounded-lg border border-line bg-panel p-5 transition-all duration-300 hover:-translate-y-1 hover:border-signal hover:shadow-glow"
             >
-              <div className="font-mono text-xs uppercase tracking-wider text-signal">
+              <div className="flex items-center gap-2 font-mono text-xs uppercase tracking-wider text-signal">
+                <span className="pulse-dot" aria-hidden />
                 {svc.name}
               </div>
               <div className="mt-2 font-mono text-sm text-text">{svc.host}</div>
