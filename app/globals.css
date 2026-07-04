@@ -115,6 +115,21 @@
     animation: radar 2s ease-out infinite;
   }
 
+  /* slow phosphor sweep over the hero grid */
+  .scanline {
+    position: absolute;
+    left: 0;
+    right: 0;
+    height: 40%;
+    background: linear-gradient(
+      to bottom,
+      transparent,
+      rgb(var(--signal) / 0.05),
+      transparent
+    );
+    animation: scan 7s linear infinite;
+  }
+
   /* MDX article styling */
   .prose-writeup {
     @apply text-text/90 leading-relaxed;
@@ -166,5 +181,14 @@
   100% {
     transform: scale(1.5);
     opacity: 0;
+  }
+}
+
+@keyframes scan {
+  0% {
+    top: -45%;
+  }
+  100% {
+    top: 105%;
   }
 }
